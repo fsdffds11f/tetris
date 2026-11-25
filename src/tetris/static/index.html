@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>Canvas Tetris — Stack the rhythm</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Canvas Tetris 홈"><span class="brand-mark">T</span><span>STACK<span class="brand-dim">/</span>MODE</span></a>
+      <div class="top-note"><span class="live-dot"></span> CLASSIC MODE <span class="top-divider">/</span> ENDLESS</div>
+      <button id="sound-toggle" class="icon-button" aria-label="사운드 켜기" title="사운드 토글">♪<span class="sound-state">OFF</span></button>
+    </header>
+
+    <section class="intro"><div class="eyebrow">A LITTLE FOCUS. A LOT OF BLOCKS.</div><h1>Find your <span>flow.</span></h1><p>쌓고, 맞추고, 다시. 리듬을 만들어 보세요.</p></section>
+
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="side-panel left-panel">
+        <div class="panel-label">HOLD <span>⟲</span></div>
+        <div class="preview-box"><canvas id="hold-canvas" width="140" height="110" aria-label="홀드 블록"></canvas><span id="hold-empty" class="empty-label">EMPTY</span></div>
+        <div class="side-rule"></div>
+        <div class="panel-label">BEST SCORE <span>↗</span></div>
+        <div class="best-score" id="high-score">000000</div>
+        <div class="record-caption">PERSONAL RECORD</div>
+        <div class="tip-card"><div class="tip-icon">✳</div><div><strong>TIP OF THE RUN</strong><p>한 번에 네 줄을 지우면<br>보너스 점수가 두 배!</p></div></div>
+      </aside>
+
+      <div class="board-wrap">
+        <div class="board-topline"><span><i class="status-dot" id="status-dot"></i><span id="status-text">READY WHEN YOU ARE</span></span><span class="board-mode">LEVEL <b id="mini-level">01</b></span></div>
+        <div class="board-frame"><canvas id="board" width="300" height="600" aria-label="테트리스 보드" role="img"></canvas><div id="overlay" class="overlay"><div class="overlay-card"><div id="overlay-kicker" class="overlay-kicker">READY?</div><h2 id="overlay-title">Your next<br>great run.</h2><p id="overlay-message">좋은 한 수는 다음 한 수를 만듭니다.</p><button id="primary-action" class="primary-button">게임 시작 <span>→</span></button><div class="overlay-hint">PRESS <kbd>ENTER</kbd> TO START</div></div></div></div>
+        <div class="board-footer"><span><span class="key-indicator"></span> LIVE BOARD</span><span>10 × 20 GRID</span></div>
+      </div>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-label">NEXT UP <span>↓</span></div>
+        <div class="preview-box next-box"><canvas id="next-canvas" width="140" height="250" aria-label="다음 블록"></canvas></div>
+        <div class="side-rule"></div>
+        <div class="stat-block"><div class="panel-label">SCORE <span>✳</span></div><div id="score" class="stat-value">000000</div></div>
+        <div class="stat-block"><div class="panel-label">LINES <span>▤</span></div><div id="lines" class="stat-value small-value">00</div></div>
+        <div class="stat-block"><div class="panel-label">LEVEL <span>⌁</span></div><div class="level-row"><span id="level" class="stat-value small-value">01</span><div class="level-meter"><i id="level-meter"></i></div></div></div>
+      </aside>
+    </section>
+
+    <section class="bottom-row"><div class="controls"><span class="controls-title">HOW TO PLAY</span><span><kbd>←</kbd><kbd>→</kbd> MOVE</span><span><kbd>↑</kbd> ROTATE</span><span><kbd>↓</kbd> SOFT DROP</span><span><kbd>SPACE</kbd> HARD DROP</span><span><kbd>P</kbd> PAUSE</span></div><button id="restart" class="restart-button">↻ <span>RESTART</span></button></section>
+    <footer class="footer"><span>MADE FOR THE MOMENT BETWEEN THOUGHTS.</span><span>NO RUSH. JUST ONE MORE LINE.</span></footer>
+  </main>
+  <script src="/static/game.js" defer></script>
+</body>
+</html>
